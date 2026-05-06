@@ -1,0 +1,34 @@
+[project]
+name = "kaggle-russian-numbers"
+version = "0.1.0"
+description = "ASR 2026 Spoken Numbers (RU): compact CTC model (<5M params), uv on shared-longhorn."
+requires-python = ">=3.10,<3.14"
+readme = "README.md"
+dependencies = [
+    "torch==2.8.0+cu128",
+    "torchaudio==2.8.0+cu128",
+    "pandas>=2.0.0",
+    "numpy>=1.26.0,<3",
+    "jiwer>=3.0.0",
+    "soundfile>=0.12.0",
+    "tqdm>=4.66.0",
+    "num2words>=0.5.14",
+    "tokenizers>=0.22.2",
+    "pyctcdecode>=0.5.0",
+]
+
+# KenLM: C++ build (needs cmake on PATH, e.g. /usr/local/bin/cmake). Same pattern as asr-decoding:
+#   source env-kaggle-russian-numbers.sh && uv sync --extra kenlm
+# Альтернатива в том же venv: pip install https://github.com/kpu/kenlm/archive/master.zip
+[project.optional-dependencies]
+kenlm = [
+    "kenlm @ https://github.com/kpu/kenlm/archive/refs/heads/master.zip",
+]
+viz = [
+    "matplotlib>=3.7.0",
+]
+
+[[tool.uv.index]]
+name = "x5"
+url = "https://art.x5.ru/artifactory/api/pypi/pypi/simple"
+default = true
